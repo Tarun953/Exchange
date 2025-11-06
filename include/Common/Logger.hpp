@@ -1,8 +1,10 @@
 #ifndef LOGGER_HPP
+#define LOGGER_HPP
 
 #include "Common/SPSCQueue.hpp"
 #include "Common/ConfigReader.hpp"
 #include "Common/utils.hpp"
+#include "constants.hpp"
 #include <iostream>
 #include <thread>
 #include <atomic>

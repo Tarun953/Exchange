@@ -16,16 +16,14 @@ namespace Common {
 
 	bool Logger::writeInfo(const std::string& message)
 	{
-		std::string log = "datetime - INFO - " + message + "\n";
-		//return loggingQueue.try_enqueue();
-		return true;
+		std::string log = "INFO - " + message + "\n";
+		return loggingQueue.try_enqueue(log);
 	}
 
 	bool Logger::writeError(const std::string& message)
 	{
-		std::string log = "datetime - ERROR - " + message + "\n";
-		//return loggingQueue.try_enqueue();
-		return true;
+		std::string log = "ERROR - " + message + "\n";
+		return loggingQueue.try_enqueue(log);
 	}
 
 	Logger& Logger::getInstance()
@@ -34,7 +32,7 @@ namespace Common {
 		return logger;
 	}
 
-	Logger::Logger() : stopFlag(false)
+	Logger::Logger() : stopFlag(false), loggingQueue(LOGGING_QUEUE_CAPACITY)
 	{
 		std::string logDirectory = ConfigReader::getInstance().getString("Logger", "logDirectory", "/home/tarun");
 		logFilePath = logDirectory + "/exchange_log_" + getCurrentDate() + ".log";
@@ -45,14 +43,16 @@ namespace Common {
 	void Logger::processLogs()
 	{
 		// Add logging queue size check as well here
-		while (!stopFlag.load(std::memory_order_acquire))
+		std::string log = "";
+		while (!stopFlag.load(std::memory_order_acquire) || !loggingQueue.is_empty())
 		{
-			//std::string log = loggingQueue.try_dequeue();
-			std::string log = "";
+			loggingQueue.try_dequeue(log);
+
+			std::string message = getCurrentDateTime() + " - " + log;
 			try {
 				if (logFileStream.is_open())
 				{
-					logFileStream << log << "\n";
+					logFileStream << message << "\n";
 				}
 			}
 			catch (const std::exception& ex) {
