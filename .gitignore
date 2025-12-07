@@ -43,3 +43,5 @@
 #--- Visual Studio Specific ---
 /.vs
 /build
+/CMakeSettings.json
+/out

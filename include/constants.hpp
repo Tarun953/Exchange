@@ -1,0 +1,6 @@
+#ifndef CONSTANTS_HPP
+#define CONSTANTS_HPP
+
+const int32_t LOGGING_QUEUE_CAPACITY = 65536;
+
+#endif
