@@ -32,55 +32,7 @@ namespace OrderBook {
 
 		void cancelOrderAtLevel(Order* order) noexcept;
 
-
-		/*void addOrder(Order* order)
-		{
-			if (tail == nullptr) [[unlikely]]
-			{
-				head = tail = order;
-			}
-			else [[likely]]
-			{
-				tail->next = order;
-				order->prev = tail;
-				tail = order;
-			}
-			orderIdToOrderMap[order->getOrderId()] = order;
-		}
-
-		void removeOrder(std::int64_t orderId)
-		{
-			auto orderIt = orderIdToOrderMap.find(orderId);
-			if (orderIt == orderIdToOrderMap.end())
-				return;
-			Order* order = orderIt->second;
-			removeOrder(order);
-			orderIdToOrderMap.erase(orderIt);
-			return;
-		}
-
-		void removeOrder(Order* order) {
-			if (order == head)
-			{
-				head = order->next;
-			}
-			else
-			{
-				order->prev->next = order->next;
-			}
-
-			if (order == tail)
-			{
-				tail = order->prev;
-			}
-			else
-			{
-				order->next->prev = order->prev;
-			}
-
-			delete order;
-			return;
-		}*/
+		void moveOrderAtLevelToLast(Order* order) noexcept;
 	};
 }
 #endif // !EXCHANGE_LEVEL_HPP

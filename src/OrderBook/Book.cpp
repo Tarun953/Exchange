@@ -10,16 +10,17 @@ namespace OrderBook {
 		case Side::BID:
 		{
 			auto& level = bids_by_price_.try_emplace(price, Level(price, side)).first->second;
-			level.addOrder(new_order);
+			level.addOrderAtLevel(new_order);
 			break;
 		}
 		case Side::ASK:
 		{
 			auto& level = ask_by_price_.try_emplace(price, Level(price, side)).first->second;
-			level.addOrder(new_order);
+			level.addOrderAtLevel(new_order);
 			break;
 		}
 		}
+		order_id_to_order_[order_id] = new_order;
 		return;
 	}
 
@@ -49,18 +50,18 @@ namespace OrderBook {
 		{
 		case Side::BID:
 		{
-			bids_by_price_[existing_order->price_].cancelOrder(existing_order);
+			bids_by_price_[existing_order->price_].cancelOrderAtLevel(existing_order);
 			break;
 		}
 		case Side::ASK:
 		{
-			ask_by_price_[existing_order->price_].cancelOrder(existing_order);
+			ask_by_price_[existing_order->price_].cancelOrderAtLevel(existing_order);
 			break;
 		}
 		}
+		order_id_to_order_.erase(order_id_to_order_.find(order_id));
+
 		delete existing_order;
 		return;
 	}
-
-
 }
